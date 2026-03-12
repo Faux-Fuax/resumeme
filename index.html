@@ -2,50 +2,201 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Remington | FUAX Developer</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Original Paintings - Shop</title>
     <style>
-        body { background: #0d0d0d; color: #a0a0a0; font-family: 'Courier New', monospace; padding: 20px; }
-        .dev-terminal { max-width: 850px; margin: auto; background: #000; border: 1px solid #00ff41; padding: 25px; border-radius: 5px; box-shadow: 0 0 20px rgba(0, 255, 65, 0.2); }
-        .cmd { color: #00ff41; font-weight: bold; }
-        .cmd::before { content: "> "; }
-        h1 { color: #fff; font-size: 1.8rem; margin: 10px 0; }
-        .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 20px; }
-        .card { border: 1px solid #222; padding: 15px; border-radius: 4px; }
-        .card:hover { border-color: #00ff41; }
-        ul { list-style: none; padding: 0; }
-        li::before { content: "- "; color: #00ff41; }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f5f5f5;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .page-header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            color: #2c2c2c;
+        }
+
+        .page-header p {
+            font-size: 1.1em;
+            color: #666;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .painting-card {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .painting-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .card-image {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .card-content {
+            padding: 20px;
+        }
+
+        .card-title {
+            font-size: 1.3em;
+            font-weight: bold;
+            margin-bottom: 8px;
+            color: #2c2c2c;
+        }
+
+        .card-details {
+            font-size: 0.9em;
+            color: #666;
+            margin-bottom: 12px;
+        }
+
+        .card-price {
+            font-size: 1.4em;
+            font-weight: bold;
+            color: #e74c3c;
+            margin-bottom: 15px;
+        }
+
+        .availability-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8em;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .available {
+            background-color: #27ae60;
+            color: white;
+        }
+
+        .sold {
+            background-color: #95a5a6;
+            color: white;
+        }
+
+        .cta-text {
+            font-size: 0.9em;
+            color: #3498db;
+            margin-top: 10px;
+            font-weight: 500;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .gallery-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .page-header h1 {
+                font-size: 2em;
+            }
+            
+            .container {
+                padding: 15px;
+            }
+        }
+
+        /* Sold painting overlay effect */
+        .painting-card.sold {
+            opacity: 0.7;
+            pointer-events: none;
+        }
+
+        .painting-card.sold .card-image {
+            filter: grayscale(20%);
+        }
     </style>
 </head>
 <body>
-    <div class="dev-terminal">
-        <p class="cmd">whoami</p>
-        <h1>REMINGTON // FOUNDER @ FUAX</h1>
-        <p>Full-stack artist and developer specializing in Web3 utility, 2D game mechanics, and LLM implementation.</p>
-
-        <div class="grid">
-            <div class="card">
-                <p class="cmd">ls ./projects</p>
-                <ul>
-                    <li><strong>Midnight: Rust Market</strong> (Godot/JS)</li>
-                    <li><strong>Retro Instant Camera</strong> (Web App)</li>
-                    <li><strong>NFT Collections</strong> (Art Engine Utility)</li>
-                    <li><strong>Custom Portfolio</strong> (HTML5/CSS/JS)</li>
-                </ul>
-            </div>
-            <div class="card">
-                <p class="cmd">cat ./stack.txt</p>
-                <ul>
-                    <li>Frontend: HTML5, CSS3, JS</li>
-                    <li>Engine: Godot (GDScript)</li>
-                    <li>Web3: NFT Strategy, Smart Logic</li>
-                    <li>OS: Linux (CachyOS)</li>
-                </ul>
-            </div>
+    <div class="container">
+        <div class="page-header">
+            <h1>Original Paintings</h1>
+            <p>One-of-a-kind spray paint abstracts on canvas. Each piece is an original creation that will never be reproduced.</p>
         </div>
 
-        <p class="cmd" style="margin-top:20px;">contact --fuaxten</p>
-        <p>Available for small business solutions, digital asset creation, and custom web builds.</p>
+        <div class="gallery-grid">
+            <!-- Example painting card - duplicate and modify for each painting -->
+            <a href="https://your-square-shop-url/product/painting-1" class="painting-card" target="_blank">
+                <img src="path/to/your/painting1.jpg" alt="Abstract Painting Title" class="card-image">
+                <div class="card-content">
+                    <div class="card-title">Untitled Abstract #1</div>
+                    <div class="card-details">16" x 20" • Spray paint on canvas • 2024</div>
+                    <div class="card-price">$150</div>
+                    <div class="availability-badge available">Available</div>
+                    <div class="cta-text">Click to purchase →</div>
+                </div>
+            </a>
+
+            <!-- Another example card -->
+            <a href="https://your-square-shop-url/product/painting-2" class="painting-card" target="_blank">
+                <img src="path/to/your/painting2.jpg" alt="Abstract Painting Title" class="card-image">
+                <div class="card-content">
+                    <div class="card-title">Color Storm</div>
+                    <div class="card-details">24" x 36" • Spray paint on canvas • 2024</div>
+                    <div class="card-price">$280</div>
+                    <div class="availability-badge available">Available</div>
+                    <div class="cta-text">Click to purchase →</div>
+                </div>
+            </a>
+
+            <!-- Example of sold painting -->
+            <a href="#" class="painting-card sold">
+                <img src="path/to/your/painting3.jpg" alt="Abstract Painting Title" class="card-image">
+                <div class="card-content">
+                    <div class="card-title">Urban Dreams</div>
+                    <div class="card-details">20" x 24" • Spray paint on canvas • 2024</div>
+                    <div class="card-price">$200</div>
+                    <div class="availability-badge sold">Sold</div>
+                </div>
+            </a>
+
+            <!-- Add more painting cards by copying the structure above -->
+            
+        </div>
     </div>
 </body>
 </html>
-
